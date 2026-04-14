@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варіант 14 - Мовна Школа</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f7fa;
+            --accent-color: #2ecc71;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-reg { background-color: #eee; color: #555; }
+        .btn-login { background-color: var(--primary-color); color: white; }
+        
+        button:hover { opacity: 0.8; transform: translateY(-1px); }
+
+        #my-progress {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--accent-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .lessons-section {
+            margin-top: 20px;
+        }
+
+        .lesson-card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: 0.2s;
+        }
+
+        .lesson-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .lesson-title { font-weight: bold; color: #2c3e50; display: block; }
+        .lesson-level { font-size: 0.9em; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌍 Мовна Школа</h1>
+
+        <div class="auth-form">
+            <input type="email" id="email" placeholder="Електронна пошта">
+            <input type="password" id="pass" placeholder="Пароль">
+            <div class="btn-group">
+                <button class="btn-reg" onclick="window.signUp()">Реєстрація</button>
+                <button class="btn-login" onclick="window.login()">Увійти</button>
+            </div>
+        </div>
+
+        <div id="my-progress">
+            <strong>✅ Ваш прогрес завантажено!</strong>
+            <p style="margin: 5px 0 0 0; font-size: 0.9em;">Ви пройшли 3 уроки цього тижня.</p>
+        </div>
+
+        <div class="lessons-section">
+            <h3>📚 Доступні курси:</h3>
+            <div id="lessons-list">Завантаження курсів...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { signUp, login } from './auth.js';
+        import { loadLessons } from './data.js';
+
+        // Робимо функції доступними в HTML
+        window.signUp = () => signUp(document.getElementById('email').value, document.getElementById('pass').value);
+        window.login = () => login(document.getElementById('email').value, document.getElementById('pass').value);
+
+        // Завантажуємо дані
+        loadLessons();
+    </script>
+</body>
+</html>
